@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Anton+SC&amp;family=Manrope:wght@400;500;700&amp;family=Playfair+Display:ital,wght@1,400;1,500;1,700&amp;display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: rgb(255,251,246); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><circle cx='9' cy='9' r='6' fill='rgb(251,81,3)'/></svg>") 9 9, auto; }
+  a { color: inherit; text-decoration: none; cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><rect x='2' y='2' width='12' height='12' rx='2' fill='%23F8CDE8'/></svg>") 8 8, pointer; }
+  a:hover { color: rgb(251,81,3); }
+  button { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><rect x='2' y='2' width='12' height='12' rx='2' fill='%23F8CDE8'/></svg>") 8 8, pointer; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes ticketRun { 0% { transform: translateX(0) rotate(-6.9deg); } 25% { transform: translateX(-26%) rotate(4deg) scale(1.04); } 50% { transform: translateX(-52%) rotate(-9deg) scale(1.02); } 75% { transform: translateX(-26%) rotate(6deg) scale(1.05); } 100% { transform: translateX(0) rotate(-6.9deg); } }
+  @keyframes cue { 0%,100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(9px); opacity: 1; } }
+  @keyframes logoDrift { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  .strip::-webkit-scrollbar { display: none; }
+  .select-orange::selection { color: rgb(251,81,3); background: rgba(251,81,3,0.18); }
+  @keyframes wheelSpin { to { transform: rotate(-360deg); } }
+  @keyframes wheelFrame { 0%,100% { opacity: 0; } 3% { opacity: 1; } 22% { opacity: 1; } 25% { opacity: 0; } }
+  @keyframes badgeSpin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+  @keyframes badgeRotateSlow { to { transform: rotate(360deg); } }
+  @keyframes textGrainMotion { 0%,45%,55%,100% { filter: blur(0px); transform: scaleX(1) skewX(0deg); } 20% { filter: blur(2.5px); transform: scaleX(1.05) skewX(-3deg); } 75% { filter: blur(2.5px); transform: scaleX(1.05) skewX(3deg); } }
+</style>
+</helmet>
+
+<div id="top" style="background:rgb(255,251,246);color:rgb(26,27,26);overflow-x:hidden">
+
+  <sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+  <header style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:clamp(14px,2.4vw,22px) clamp(14px,2vw,32px);pointer-events:none;mix-blend-mode:normal">
+    <a href="#home" style="pointer-events: auto; font-family: Manrope; font-size: clamp(12px,1.6vw,15px); line-height: 1.2; color: {{ navColor }}; transition: color .5s ease; position: relative; display: inline-block; --ul: 0" style-hover="--ul:1" style-after="content:'';position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:currentColor;opacity:var(--ul,0);transform:scaleX(var(--ul,0));transform-origin:left;transition:transform .5s ease,opacity .5s ease">Eugenia Magalí Orlandi</a>
+    <nav style="display:flex;gap:clamp(8px,1vw,14px);pointer-events:auto">
+      <a href="#myclue" style="display: inline-flex; align-items: center; justify-content: center; min-width: clamp(88px,7vw,112px); height: 36px; border-radius: 60px; border: 1px solid {{ navColor }}; background: {{ clueBg }}; color: {{ clueFg }}; font-family: Manrope; font-size: clamp(13px,1vw,15px); transition: background .35s ease,color .35s ease,border-color .5s ease,transform .35s ease; width: 136px" style-hover="background:rgb(251,81,3);border-color:rgb(251,81,3);color:rgb(255,251,246);transform:translateY(-2px)">My playground</a>
+      <a href="#letstalk" style="display: inline-flex; align-items: center; justify-content: center; min-width: clamp(88px,7vw,112px); height: 38px; border-radius: 60px; border: 1px solid {{ navColor }}; background: {{ talkBg }}; color: {{ talkFg }}; font-family: Manrope; font-size: clamp(13px,1vw,15px); transition: background .35s ease,color .35s ease,border-color .5s ease,transform .35s ease" style-hover="background:rgb(251,81,3);border-color:rgb(251,81,3);color:rgb(255,251,246);transform:translateY(-2px)">Let's talk</a>
+    </nav>
+  </header>
+  </sc-if>
+
+  <!-- PAGE: INTRO -->
+  <sc-if value="{{ isIntro }}" hint-placeholder-val="{{ true }}">
+  <div id="intro" onClick="{{ goHome }}" style="cursor:url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'&gt;&lt;rect x='2' y='2' width='12' height='12' rx='2' fill='%23F8CDE8'/&gt;&lt;/svg&gt;&quot;) 8 8, pointer">
+  <section data-tone="dark" data-screen-label="Inicio" onMouseMove="{{ onHeroMove }}" onMouseLeave="{{ onHeroLeave }}" onTouchMove="{{ onHeroTouchMove }}" ref="{{ heroRef }}" style="position:relative;min-height:100svh;overflow:hidden;background:#4E1B22;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,4vw,64px);box-sizing:border-box">
+    <span style="font-family: Manrope,sans-serif; font-weight: 300; font-size: clamp(26px,7.5vw,54px); line-height: 1.2; color: rgb(245,223,173); text-align: center; position: relative; z-index: 1; white-space: pre-line; display: inline-block; animation: textGrainMotion 7s ease-in-out infinite">Welcome to<br>my <strong style="font-weight: 700">creative space</strong></span>
+  </section>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: HOME -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+  <div id="home">
+  <!-- WORK -->
+  <section data-tone="light" data-screen-label="Projects" style="background:rgb(255,251,246);padding:clamp(90px,11vw,200px) clamp(20px,1.7vw,32px) clamp(40px,4vw,64px)">
+    
+
+    <div style="padding: 0 clamp(0px,3vw,64px)">
+      
+      <h1 style="margin: 0; font-family: Anton,sans-serif; font-weight: 400; font-size: 44px; line-height: 1.2; letter-spacing: 0.01px; color: rgb(78,27,34); max-width: 1050px; text-wrap: pretty" class="select-orange">Projects with direction, attention<br>to detail and creative training:</h1><p style="margin: clamp(6px,0.6vw,12px) 0 0; font-family: Manrope,sans-serif; font-weight: 400; font-size: 25px; line-height: 1; letter-spacing: -0.03em; color: rgb(78,27,34); text-wrap: pretty" class="select-orange">the method behind each of my designs</p>
+    </div><div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-top:clamp(56px,9vw,180px);padding-bottom:10px;border-bottom:1px solid rgb(158,158,158)">
+      <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; color: rgb(45,23,35); display:inline-block; transition:transform .3s ease" style-hover="transform:translateY(-2px)">My projects</span>
+      <div style="display:flex;gap:clamp(18px,5.5vw,96px)">
+        <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 400; font-size: 12px; color: rgb(45,23,35); display:inline-block; transition:transform .3s ease" style-hover="transform:translateY(-2px)">Graphic Designer</span>
+        <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 400; font-size: 12px; color: rgb(45,23,35); display:inline-block; transition:transform .3s ease" style-hover="transform:translateY(-2px)">Creative Diretor</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(10px,1.1vw,18px);margin-top:clamp(14px,1.4vw,22px)">
+      <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{ projects }}" as="p">
+        <a href="{{ p.href }}" onMouseEnter="{{ p.enter }}" onMouseLeave="{{ p.leave }}" style="position:relative;display:block;aspect-ratio:921/518;overflow:hidden;background:rgb(248,248,248);cursor:pointer">
+          {{ p.imgEl }}
+          {{ p.hoverEl }}
+        </a>
+      </sc-for>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- + PROJECTS -->
+  <section data-tone="dark" data-screen-label="More projects" style="background:rgb(44,15,19);padding:clamp(70px,7vw,100px) clamp(20px,4.3vw,83px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(40px,5vw,90px);align-items:center">
+      <div style="aspect-ratio:867/602;display:flex;align-items:center;justify-content:center;overflow:hidden">
+        <img src="assets/libro-cami.jpg" alt="Una canción que no recordás — Fabián Casas, Orlandi Eugenia y Souto Camila" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,.61,.36,1)" style-hover="transform:scale(1.04)">
+      </div>
+      <div style="padding-left:clamp(0px,4vw,60px)">
+        
+        <h2 style="margin: 0; font-family: Anton,sans-serif; font-weight: 400; font-size: clamp(40px,7vw,63px); line-height: 1; letter-spacing: -0.01em; color: {{ accent }}">MORE PROJECTS IN</h2><p style="margin: clamp(20px,2vw,34px) 0 0; font-family: Manrope,sans-serif; font-size: clamp(15px,1.6vw,19px); line-height: 1.32; color: rgb(246,246,246); max-width: min(600px,100%)">My Behance profile features more <br>systems that I built with colleagues, <br>as well as academic projects.</p><a href="https://www.behance.net/eugeorlandi" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(26px,3vw,48px); padding: clamp(15px,1.5vw,22px) clamp(28px,3vw,48px); border: 2px solid {{ accent }}; border-radius: 60px; font-family: Manrope,sans-serif; font-size: 15px; letter-spacing: 0.02em; color: {{ accent }}; transition: background .4s ease,color .4s ease,gap .4s ease; width: 137px; height: 1px; text-transform: none; line-height: 0.3; border-width: 1px" style-hover="background:rgb(34,192,245);color:rgb(44,15,19);gap:22px">VISIT MY BEHANCE</a>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section data-tone="light" style="background:rgb(255,251,246);padding:clamp(70px,8vw,130px) clamp(20px,4.6vw,88px) clamp(36px,3.4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
+        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
+          <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
+          <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
+        </div>
+      </div><div style="display:flex;align-items:flex-start;gap:clamp(24px,3.5vw,60px)">
+        <div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Explore</span>
+          <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
+          <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My playground</a>
+          <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
+        </div><img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        
+      </div>
+      
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
+      <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#home" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+    </div>
+  </section>
+
+  </div>
+  </sc-if>
+
+  <!-- PAGE: MY CLUE -->
+  <sc-if value="{{ isClue }}" hint-placeholder-val="{{ false }}">
+  <div id="myclue">
+  <section data-tone="dark" data-screen-label="My clue" style="background: rgb(78,27,34); padding: clamp(90px,10vw,140px) clamp(20px,5.2vw,100px) clamp(60px,7vw,110px); position: relative">
+    
+
+    
+
+    <div style="display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: clamp(12px,2vw,34px); position: relative">
+      <span style="position: relative; z-index: 1; color: rgb(248,205,232); font-family: Anton, sans-serif; font-size: clamp(46px,15vw,150px); line-height: 1; text-align: right">I'M TRAINING</span><div style="display:flex;align-items:center;gap:6px">
+      <div style="width: 72px; aspect-ratio: 1; flex: none; position: relative; animation: wheelSpin 9s linear infinite; height: 72px">
+        <img src="assets/myclue/wheel-1.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;animation:wheelFrame 6.4s linear infinite;animation-delay:-4.8s">
+        <img src="assets/myclue/wheel-2.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;animation:wheelFrame 6.4s linear infinite;animation-delay:-3.2s">
+        <img src="assets/myclue/wheel-3.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;animation:wheelFrame 6.4s linear infinite;animation-delay:-1.6s">
+        <img src="assets/myclue/wheel-4.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;animation:wheelFrame 6.4s linear infinite;animation-delay:0s">
+      </div>
+      <div style="width: 73px; aspect-ratio: 1; flex: none; position: relative; animation: wheelSpin 9s linear infinite; height: 73px">
+        <img src="assets/myclue/wheel-1.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;animation:wheelFrame 6.4s linear infinite;animation-delay:-4.8s">
+        <img src="assets/myclue/wheel-2.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;animation:wheelFrame 6.4s linear infinite;animation-delay:-3.2s">
+        <img src="assets/myclue/wheel-3.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;animation:wheelFrame 6.4s linear infinite;animation-delay:-1.6s">
+        <img src="assets/myclue/wheel-4.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;animation:wheelFrame 6.4s linear infinite;animation-delay:0s">
+      </div>
+      </div>
+      
+    </div><div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: clamp(32px,4vw,72px); margin-top: clamp(90px,10vw,150px); align-items: start">
+      <div style="max-width: 330px">
+        <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(24px,2.4vw,35px);line-height:1;color:rgb(255,252,248)">Colprin</span>
+        <p style="margin: clamp(10px,1vw,16px) 0 0; font-family: Manrope,sans-serif; font-size: clamp(14px,1.1vw,15px); line-height: 1.35; color: rgb(255,252,248); max-width: min(450px,100%); text-transform: none; overflow: visible">A creative space, where ideas are tested, techniques are developed, and every project becomes an opportunity to improve. Giving them the clarity and confidence to express themselves at their best.</p>
+        <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="display:inline-block;margin-top:clamp(18px,2vw,30px);font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,1.3vw,20px);color:rgb(255,252,248)">IG @colprin.dg</a>
+      </div><p style="grid-column: span 2; margin: 0; font-family: Manrope,sans-serif; font-size: clamp(20px,3.4vw,30px); line-height: 1.2; color: rgb(255,252,248); text-wrap: pretty; text-align: left; max-width: min(550px,100%)">Posters, postcards, and illustrations are part of my creative practice, my way of training my eye, exploring new ideas, and continuously refining my craft.</p>
+      
+    </div><div class="strip" style="display:flex;gap:clamp(14px,1.6vw,28px);margin-top:clamp(50px,6vw,96px);overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;padding-bottom:4px" ref="{{ stripRef }}" onMouseDown="{{ stripDown }}" onMouseMove="{{ stripMove }}" onMouseUp="{{ stripUp }}" onMouseLeave="{{ stripLeave }}" onMouseEnter="{{ stripEnter }}">
+      <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{ posters }}" as="poster">
+        {{ poster.el }}
+      </sc-for>
+      </sc-if>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: clamp(36px,5vw,90px); margin-top: clamp(60px,7vw,120px); align-items: start">
+      
+      <p style="margin: 0; font-family: Manrope,sans-serif; font-size: clamp(17px,2vw,23px); line-height: 1.2; color: #FEDFFCEB; max-width: 400px">Colprin was founded in 2017 as my stationery and gift business.<br><br>Two gestures that remain at the core of what I do: giving color to ideas and printing them into a shape that lasts.</p><p style="margin: 0; font-family: Manrope,sans-serif; font-size: 36px; line-height: 1.3; color: #FEDFFCEB; max-width: 280px"><strong>COL</strong>, from <em>color<br></em><strong>PRIN</strong>, from <em>print</em>.</p><div style="display:flex;flex-direction:column">
+        <span style="font-family: 'Playfair Display',serif; font-style: italic; font-size: clamp(18px,1.8vw,25px); color: rgb(255,252,248); padding: clamp(10px,1vw,16px) 0; border-bottom: 1px solid rgba(255,255,255,0.55); transition: transform .35s ease,color .35s ease; line-height: 1" style-hover="transform:translateX(10px);color:rgb(248,205,232)">Visual Identity / Re-Branding</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,1.8vw,25px);color:rgb(255,252,248);padding:clamp(10px,1vw,16px) 0;border-bottom:1px solid rgba(255,255,255,0.55);transition:transform .35s ease,color .35s ease" style-hover="transform:translateX(10px);color:rgb(248,205,232)">Packaging Design</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,1.8vw,25px);color:rgb(255,252,248);padding:clamp(10px,1vw,16px) 0;border-bottom:1px solid rgba(255,255,255,0.55);transition:transform .35s ease,color .35s ease" style-hover="transform:translateX(10px);color:rgb(248,205,232)">Editorial Design</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,1.8vw,25px);color:rgb(255,252,248);padding:clamp(10px,1vw,16px) 0;border-bottom:1px solid rgba(255,255,255,0.55);transition:transform .35s ease,color .35s ease" style-hover="transform:translateX(10px);color:rgb(248,205,232)">Creative Direction</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,1.8vw,25px);color:rgb(255,252,248);padding:clamp(10px,1vw,16px) 0;border-bottom:1px solid rgba(255,255,255,0.55);transition:transform .35s ease,color .35s ease" style-hover="transform:translateX(10px);color:rgb(248,205,232)">Strategy Communication</span>
+      </div>
+    </div>
+
+    <a href="#letstalk" onMouseEnter="{{ ticketOn }}" onMouseLeave="{{ ticketOff }}" style="position: relative; display: flex; align-items: center; justify-content: center; margin-top: clamp(70px,8vw,140px); min-height: clamp(300px,34vw,520px); overflow: hidden; width: 100%; cursor: url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'&gt;&lt;line x1='8' y1='28' x2='26' y2='10' stroke='rgb(251,81,3)' stroke-width='4' stroke-linecap='round'/&gt;&lt;path d='M26 18 L26 10 L18 10' stroke='rgb(251,81,3)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/&gt;&lt;/svg&gt;&quot;) 18 18, pointer">
+      <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) {{ fondoScale }}; width: min(750px,94%); transition: transform .45s ease" style-hover="transform:translate(-50%,-50%) scale(1.09) rotate(4deg)">
+        
+        
+      <img src="assets/myclue/fondo-ticket.png" alt="" style="display:block;width:100%;height:auto;object-fit:cover"></div>
+    </a></section><section data-tone="light" style="background:rgb(255,251,246);padding:clamp(70px,8vw,130px) clamp(20px,4.6vw,88px) clamp(36px,3.4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
+        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
+          <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
+          <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:clamp(24px,3.5vw,60px)">
+        <div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Explore</span>
+          <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
+          <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My playground</a>
+          <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
+        </div>
+        <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
+      <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+    </div>
+  </section>
+
+  </div>
+  </sc-if>
+
+
+
+  <!-- PAGE: EFETE CONSULTING -->
+  <sc-if value="{{ isEfete }}" hint-placeholder-val="{{ false }}">
+  <div id="efete">
+    <section data-tone="light" data-screen-label="efete consulting" style="background:rgb(255,251,246);padding-top:clamp(78px,7vw,104px)">
+      <div style="display:flex;flex-direction:column;gap:0;font-size:0;line-height:0">
+        <video src="assets/efete/01.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display:block;width:100%;height:auto;margin:0"></video>
+        <div style="display: flex; flex-wrap: wrap; gap: clamp(30px,4vw,70px); align-items: flex-start; padding: clamp(40px,5vw,64px) clamp(24px,4.6vw,88px) clamp(80px,9vw,140px); line-height: normal; background-color: #00083A">
+          <div style="display: flex; flex-direction: column; gap: clamp(20px,2.2vw,32px); flex: 0 0 auto; padding-right: clamp(24px,3vw,44px); border-right: 1px solid rgba(255,255,255,0.25)">
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(255,255,255)">Client:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(12px,1vw,14px);color:rgb(255,255,255);margin-top:4px">efete consulting</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(255,255,255)">· Technology</span>
+            </div>
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(255,255,255)">Role:</span>
+              <span style="display: block; font-family: Manrope,sans-serif; font-size: clamp(12px,1vw,14px); color: rgb(255,255,255); margin-top: 4px">Brand Identity · Art Direction ·</span>
+            </div><div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(255,255,255)">Year:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(255,255,255);margin-top:4px">2026</span>
+            </div>
+            
+          </div>
+          
+          <div style="display:flex;flex-wrap:nowrap;gap:clamp(16px,2vw,28px);flex:1 1 380px;min-width:0">
+          <span style="font-family: Anton,sans-serif; font-size: clamp(36px,5vw,70px); color: rgb(66,201,255); flex: 0 0 auto; line-height: 1">[ 06 ]</span><div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,18px);min-width:0">
+            <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,1.4vw,20px);color:rgb(255,255,255)">Overview and concept</span><p style="font-family: Manrope,sans-serif; font-size: clamp(16px,1.6vw,24px); line-height: 1.4; color: rgb(255,255,255); margin: 0; max-width: 900px">EFETE Consulting is a digital consulting firm that doesn't wing it, but rather builds digital ecosystems based on a strategic foundation. The isotype stems<br>from that same idea: a collective construction, multiple circles that<br>form a larger one.</p>
+            
+          </div></div>
+        </div>
+        
+        <img src="assets/efete/05.gif" alt="efete consulting 5" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/efete/03.jpg" alt="efete consulting 3" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/efete/04.jpg" alt="efete consulting 4" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+        <img src="assets/efete/06.jpg" alt="efete consulting 6" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/efete/07.jpg" alt="efete consulting 7" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/efete/08.jpg" alt="efete consulting 8" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/efete/17.jpg" alt="efete consulting brand manual" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+        <img src="assets/efete/10.jpg" alt="efete consulting 9" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/efete/09.jpg" alt="efete consulting fondos" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/efete/12.jpg" alt="efete producto digital" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/efete/11.jpg" alt="efete consulting 10" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+        <img src="assets/efete/13.gif" alt="efete producto digital stickers" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/efete/14.jpg" alt="efete transformación digital" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/efete/15.gif" alt="efete transformación digital stickers" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/efete/16.jpg" alt="efete consulting tarjetas" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      </div>
+    </section>
+
+    <a href="#ceramics" style="display:block;background:rgb(0,8,57);padding:clamp(56px,7vw,120px) clamp(20px,4.6vw,88px);color:rgb(255,252,248);transition:background .45s ease,color .45s ease" style-hover="background:rgb(154,214,247);color:rgb(0,8,57)">
+      <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(14px,1.2vw,18px);color:inherit;opacity:0.85">Next project</span>
+      <span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,48px);margin-top:clamp(10px,1vw,18px)">
+        <span style="font-family:Anton,sans-serif;font-size:clamp(38px,6vw,96px);line-height:1;color:inherit">Spain Ceramics</span>
+        <span style="font-family:Manrope,sans-serif;font-size:clamp(15px,1.4vw,22px);color:inherit;opacity:0.85">Brand Identity — Freelance Project →</span>
+      </span>
+    </a>
+
+    <section data-tone="light" style="background:rgb(255,251,246);padding:clamp(70px,8vw,130px) clamp(20px,4.6vw,88px) clamp(36px,3.4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
+        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
+          <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
+          <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:clamp(24px,3.5vw,60px)">
+        <div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Explore</span>
+          <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
+          <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
+          <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
+        </div>
+        <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
+      <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+    </div>
+  </section>
+  </div>
+  </sc-if>
+
+
+  <!-- PAGE: VRATA HOME -->
+  <sc-if value="{{ isVrata }}" hint-placeholder-val="{{ false }}">
+  <div id="vrata">
+    <section data-tone="light" data-screen-label="vrata home" style="background:rgb(255,251,246);padding-top:clamp(78px,7vw,104px)">
+      <div style="display:flex;flex-direction:column;gap:0;font-size:0;line-height:0">
+        <img src="assets/vrata/01.gif" alt="vrata home 1" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(30px,4vw,70px);align-items:flex-start;background:rgb(26,27,26);padding:clamp(40px,5vw,64px) clamp(24px,4.6vw,88px);line-height:normal">
+          <div style="display: flex; flex-direction: column; gap: clamp(20px,2.2vw,32px); flex: 0 0 auto; padding-right: clamp(24px,3vw,44px); border-right: 1px solid rgba(255,255,255,0.25); width: 147px; height: 212px">
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(255,255,255)">Client:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(255,255,255);margin-top:4px">VRATA Home</span>
+            </div>
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(255,255,255)">Role:</span>
+              <span style="display: block; font-family: Manrope,sans-serif; font-size: clamp(12px,1vw,14px); color: rgb(255,255,255); margin-top: 4px">Brand Identity · Art Direction · Editorial Design</span>
+            </div>
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(255,255,255)">Year:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(255,255,255);margin-top:4px">2025 / 2026</span>
+            </div>
+          </div><div style="display:flex;flex-wrap:nowrap;gap:clamp(16px,2vw,28px);flex:1 1 380px;min-width:0">
+          <span style="font-family: Anton,sans-serif; font-size: clamp(36px,5vw,70px); color: rgb(51,102,255); flex: 0 0 auto; line-height: 1">[ 05 ]</span>
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,18px);min-width:0">
+            <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,1.4vw,20px);color:rgb(255,255,255)">Overview and concept</span>
+            <p style="font-family: Manrope,sans-serif; font-size: clamp(16px,1.6vw,24px); line-height: 1.4; color: rgb(255,255,255); margin: 0; max-width: 900px; width: 651px; height: 123px">VRATA Home is a family business specialized in doors, floors and coverings.<br>The name plays with the Slovenian word "vrata" (door): swapping the V for a B turns it into "brata" (brothers), who gave rise to the business. The challenge was to build an identity from scratch able to unify three distinct business areas under a single brand system.</p>
+          </div></div>
+        </div>
+        <img src="assets/vrata/03.jpg" alt="vrata home 3" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/vrata/04.jpg" alt="vrata home 4" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/vrata/05.jpg" alt="vrata home 5" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/vrata/06.jpg" alt="vrata home 6" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/vrata/07.jpg" alt="vrata home 7" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/vrata/11.jpg" alt="vrata home 11" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><div style="display:flex;align-items:stretch;gap:0">
+          <div style="flex:1 1 50%;min-width:0"><img src="assets/vrata/08.gif" alt="vrata home 8" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;margin:0"></div>
+          <div style="flex:1 1 50%;min-width:0"><img src="assets/vrata/09.gif" alt="vrata home 9" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;margin:0"></div>
+        </div>
+        <img src="assets/vrata/10.jpg" alt="vrata home 10" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+        <img src="assets/vrata/12.jpg" alt="vrata home 12" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+        
+        <div style="display:flex;align-items:stretch;gap:0">
+          <div style="flex:1 1 50%;min-width:0"><video src="assets/vrata/15.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display:block;width:100%;height:100%;object-fit:cover;margin:0"></video></div>
+          <div style="flex:1 1 50%;min-width:0"><video src="assets/vrata/16.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display:block;width:100%;height:100%;object-fit:cover;margin:0"></video></div>
+        </div>
+        <img src="assets/vrata/13.jpg" alt="vrata home 13" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/vrata/14.jpg" alt="vrata home 14" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/vrata/17.jpg" alt="vrata home 17" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      </div>
+    </section>
+
+    <a href="#ceramics" style="display:block;background:rgb(14,32,73);padding:clamp(56px,7vw,120px) clamp(20px,4.6vw,88px);color:rgb(255,252,248);transition:background .45s ease,color .45s ease" style-hover="background:rgb(51,102,255);color:rgb(14,32,73)">
+      <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(14px,1.2vw,18px);color:inherit;opacity:0.85">Next project</span>
+      <span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,48px);margin-top:clamp(10px,1vw,18px)">
+        <span style="font-family:Anton,sans-serif;font-size:clamp(38px,6vw,96px);line-height:1;color:inherit">Spain Ceramics</span>
+        <span style="font-family:Manrope,sans-serif;font-size:clamp(15px,1.4vw,22px);color:inherit;opacity:0.85">Brand Identity — Freelance Project →</span>
+      </span>
+    </a>
+
+    <section data-tone="light" style="background:rgb(255,251,246);padding:clamp(70px,8vw,130px) clamp(20px,4.6vw,88px) clamp(36px,3.4vw,56px)">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
+          <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+          <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
+            <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
+            <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:clamp(24px,3.5vw,60px)">
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)">
+            <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Explore</span>
+            <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
+            <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
+            <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
+          </div>
+          <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
+        <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span>
+        <a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: VILLA MARIA -->
+  <sc-if value="{{ isVillaMaria }}" hint-placeholder-val="{{ false }}">
+  <div id="villamaria" style="position: relative">
+    <section data-tone="light" data-screen-label="villa maria" style="background:rgb(255,251,246);padding-top:clamp(78px,7vw,104px)">
+      <div style="display:flex;flex-direction:column;gap:0;font-size:0;line-height:0">
+        
+        <img src="assets/villamaria/03.gif" alt="villa maria 3" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><div style="display:flex;flex-wrap:wrap;gap:clamp(30px,4vw,70px);align-items:flex-start;background:rgb(255,251,246);padding:clamp(40px,5vw,64px) clamp(24px,4.6vw,88px);line-height:normal;border-top:1px solid rgba(26,27,26,0.15);border-bottom:1px solid rgba(26,27,26,0.15)">
+          <div style="display:flex;flex-direction:column;gap:clamp(20px,2.2vw,32px);flex:0 0 auto;padding-right:clamp(24px,3vw,44px);border-right:1px solid rgba(26,27,26,0.2)">
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(26,27,26)">Client:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26);margin-top:4px">Villa Maria</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26)">Gastronomy</span>
+            </div>
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(26,27,26)">Role:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26);margin-top:4px">Brand Identity · Art Direction</span>
+            </div>
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(26,27,26)">Year:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26);margin-top:4px">2025</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:nowrap;gap:clamp(16px,2vw,28px);flex:1 1 380px;min-width:0">
+          <span style="font-family: Anton,sans-serif; font-size: clamp(36px,5vw,70px); color: rgb(217,86,44); flex: 0 0 auto; line-height: 1">[ 02 ]</span>
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,18px);min-width:0">
+            <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,1.4vw,20px);color:rgb(26,27,26)">Overview and concept</span>
+            <p style="font-family: Manrope,sans-serif; font-size: clamp(16px,1.6vw,22px); line-height: 1.3; color: rgb(26,27,26); margin: 0; max-width: min(900px,100%)">Villa María is a gastronomic complex located in Mataderos, Buenos Aires, operating as both a traditional bodegón and a café. It was born from the project of two friends looking to turn the space into a genuinely porteño meeting place. The logo draws on the fileteado porteño from the building's, the visual anchor of the entire identity.</p></div>
+          </div>
+        </div>
+        <div style="position: relative">
+          <video src="assets/villamaria/04-video.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display:block;width:100%;height:auto;margin:0"></video>
+        </div>
+        <img src="assets/villamaria/05.jpg" alt="villa maria 5" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+        <img src="assets/villamaria/07.jpg" alt="villa maria 7" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/villamaria/06.gif" alt="villa maria 6" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/villamaria/08.jpg" alt="villa maria 8" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+        <img src="assets/villamaria/10.jpg" alt="villa maria 10" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/villamaria/09.jpg" alt="villa maria 9" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/villamaria/11.jpg" alt="villa maria 11" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/villamaria/12.jpg" alt="villa maria 12" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/villamaria/13.gif" alt="villa maria 13" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/villamaria/14.jpg" alt="villa maria 14" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      </div>
+    </section>
+
+    <a href="#ypf" style="display:block;background:rgb(45,74,20);padding:clamp(56px,7vw,120px) clamp(20px,4.6vw,88px);color:rgb(255,252,248);transition:background .45s ease,color .45s ease" style-hover="background:rgb(233,224,213);color:rgb(45,74,20)">
+      <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(14px,1.2vw,18px);color:inherit;opacity:0.85">Next project</span>
+      <span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,48px);margin-top:clamp(10px,1vw,18px)">
+        <span style="font-family:Anton,sans-serif;font-size:clamp(38px,6vw,96px);line-height:1;color:inherit">YPF</span>
+        <span style="font-family:Manrope,sans-serif;font-size:clamp(15px,1.4vw,22px);color:inherit;opacity:0.85">Brand Identity — Freelance Project →</span>
+      </span>
+    </a>
+
+    <section data-tone="light" style="background:rgb(255,251,246);padding:clamp(70px,8vw,130px) clamp(20px,4.6vw,88px) clamp(36px,3.4vw,56px)">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
+          <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+          <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
+            <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
+            <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:clamp(24px,3.5vw,60px)">
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)">
+            <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Explore</span>
+            <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
+            <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
+            <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
+          </div>
+          <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
+        <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span>
+        <a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: YPF -->
+  <sc-if value="{{ isYpf }}" hint-placeholder-val="{{ false }}">
+  <div id="ypf">
+    <section data-tone="light" data-screen-label="ypf" style="background:rgb(255,251,246);padding-top:clamp(78px,7vw,104px)">
+      <div style="display: flex; flex-direction: column; gap: 0; font-size: 0; line-height: 0; position: relative">
+        <video src="assets/ypf/01.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display:block;width:100%;height:auto;margin:0"></video>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(30px,4vw,70px);align-items:flex-start;background:rgb(244,245,247);padding:clamp(40px,5vw,64px) clamp(24px,4.6vw,88px);line-height:normal">
+          <div style="display: flex; flex-direction: column; gap: clamp(20px,2.2vw,32px); flex: 0 0 auto; padding-right: clamp(24px,3vw,44px); border-right: 1px solid rgba(26,27,26,0.2); width: 195px; height: 184px">
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(26,27,26)">Client:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26);margin-top:4px">YPF</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26)">Agency <strong>Encender Comunicación</strong></span>
+            </div>
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(26,27,26)">Role:</span>
+              <span style="display: block; font-family: Manrope,sans-serif; font-size: clamp(12px,1vw,14px); color: rgb(26,27,26); margin-top: 4px">Key Visuals · Digital Designs · Presentations</span>
+            </div>
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(26,27,26)">Year:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26);margin-top:4px">2023-2025</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:nowrap;gap:clamp(16px,2vw,28px);flex:1 1 380px;min-width:0">
+          <span style="font-family: Anton,sans-serif; font-size: clamp(36px,5vw,70px); color: rgb(4,99,226); flex: 0 0 auto; line-height: 1">[ 03 ]</span>
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,18px);min-width:0">
+            <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,1.4vw,20px);color:rgb(26,27,26)">Overview and concept</span>
+            <p style="font-family: Manrope,sans-serif; font-size: clamp(16px,1.6vw,22px); line-height: 1.3; color: rgb(26,27,26); margin: 0; max-width: min(900px,100%)">As graphic designer for the YPF team at "Encender Comunicación" agency, I worked on developing graphic pieces for the brand's internal communications.<br>I design campaigns alongside the team of project managers, content creators, editors, and directors.</p>
+          </div></div>
+        </div>
+        
+        <img src="assets/ypf/03.gif" alt="ypf 3" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/ypf/04.jpg" alt="ypf 4" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/ypf/05.jpg" alt="ypf 5" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: clamp(20px,3vw,40px); padding: clamp(28px,3.4vw,50px) clamp(24px,4.6vw,88px); border-bottom: 1px solid rgba(26,27,26,0.15); line-height: normal; background-color: #FFFFFF">
+          <p style="font-family: Manrope,sans-serif; font-size: clamp(15px,1.5vw,21px); line-height: 1.4; color: rgb(26,27,26); margin: 0; max-width: 900px">Working within YPF's already defined brand system, I developed the key visual for "Good Habits," a campaign focused on organization and teamwork within the offices. The piece held the brand identity while adapting it to the program's specific message.</p>
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgba(26,27,26,0.5);white-space:nowrap;flex:0 0 auto">Internal communication</span>
+        </div>
+        <video src="assets/ypf/07.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display: block; width: 100%; height: auto; margin: 0; border-radius: 0px"></video>
+        <img src="assets/ypf/08.jpg" alt="ypf 8" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <div style="width: 110%; margin-left: -5%; position: relative"><video src="assets/ypf/09.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display:block;width:100%;height:auto;margin:0"></video></div>
+        <div style="position:relative;width:100%">
+          <img src="assets/ypf/10.jpg" alt="ypf 10" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+          
+        </div>
+        <div style="position:relative;width:100%">
+          <video src="assets/ypf/11.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display:block;width:100%;height:auto;margin:0"></video>
+        <div style="position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: clamp(20px,3vw,40px); background: linear-gradient(0deg, #20201DEB, rgba(4,99,226,0) 100%); opacity: 1">
+            
+          <div style="max-width:min(460px,75%);text-align:center">
+              <span style="display: block; font-family: 'Playfair Display',serif; font-style: italic; font-size: clamp(24px,4vw,40px); color: rgb(255,255,255); margin-bottom: 6px; opacity: 0.85; line-height: 1">Upss</span><p style="font-family: Manrope,sans-serif; font-weight: 600; font-size: clamp(13px,3vw,17px); line-height: 1.4; color: rgb(255,255,255); margin: 0; position: relative">¡Esta parte del proyecto quedó guardada bajo llave!<br>Si querés ver más, escribime y seguimos la charla</p>
+              
+            </div></div></div>
+    </div></section>
+
+    <a href="#diagnomed" style="display:block;background:rgb(4,99,226);padding:clamp(56px,7vw,120px) clamp(20px,4.6vw,88px);color:rgb(255,252,248);transition:background .45s ease,color .45s ease" style-hover="background:rgb(0,182,240);color:rgb(4,99,226)">
+      <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(14px,1.2vw,18px);color:inherit;opacity:0.85">Next project</span>
+      <span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,48px);margin-top:clamp(10px,1vw,18px)">
+        <span style="font-family:Anton,sans-serif;font-size:clamp(38px,6vw,96px);line-height:1;color:inherit">Diagnomed</span>
+        <span style="font-family:Manrope,sans-serif;font-size:clamp(15px,1.4vw,22px);color:inherit;opacity:0.85">Brand Identity — Freelance Project →</span>
+      </span>
+    </a>
+
+    <section data-tone="light" style="background:rgb(255,251,246);padding:clamp(70px,8vw,130px) clamp(20px,4.6vw,88px) clamp(36px,3.4vw,56px)">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
+          <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+          <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
+            <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
+            <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:clamp(24px,3.5vw,60px)">
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)">
+            <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Explore</span>
+            <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
+            <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
+            <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
+          </div>
+          <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
+        <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span>
+        <a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: SPAIN CERAMICS -->
+  <sc-if value="{{ isCeramics }}" hint-placeholder-val="{{ false }}">
+  <div id="ceramics">
+    <section data-tone="light" data-screen-label="spain ceramics" style="background:rgb(255,251,246);padding-top:clamp(78px,7vw,104px)">
+      <div style="display: flex; flex-direction: column; gap: 0; font-size: 0; line-height: 0; position: relative">
+        <img src="assets/ceramics/01-hero.gif" alt="spain ceramics 1" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <div style="display: flex; flex-wrap: wrap; gap: clamp(30px,4vw,70px); align-items: flex-start; padding: clamp(40px,5vw,64px) clamp(24px,4.6vw,88px); line-height: normal; background-color: #527827">
+          <div style="display:flex;flex-direction:column;gap:clamp(20px,2.2vw,32px);flex:0 0 auto;padding-right:clamp(24px,3vw,44px);border-right:1px solid rgba(255,255,255,0.25)">
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(255,255,255)">Client:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(255,255,255);margin-top:4px">Spain Ceramics</span>
+            </div>
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(255,255,255)">Role:</span>
+              <span style="display: block; font-family: Manrope,sans-serif; font-size: clamp(12px,1vw,14px); color: rgb(255,255,255); margin-top: 4px">Brand Identity · Art Direction · Design packaging</span>
+            </div>
+            <div>
+              <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(255,255,255)">Year:</span>
+              <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(255,255,255);margin-top:4px">2024 / 2025<br></span>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:nowrap;gap:clamp(16px,2vw,28px);flex:1 1 380px;min-width:0">
+          <span style="font-family: Anton,sans-serif; font-size: clamp(36px,5vw,70px); color: rgb(152,188,53); flex: 0 0 auto; line-height: 1">[ 01 ]</span>
+          <div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,18px);min-width:0">
+            <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,1.4vw,20px);color:rgb(255,255,255)">Overview and concept</span>
+            <p style="font-family: Manrope,sans-serif; font-size: 22px; line-height: 1.3; color: rgb(255,255,255); margin: 0; max-width: 900px">Spain Ceramics brings Mediterranean tradition into kitchens around the world. I directed the rebrand from concept to result: a ceramic bowl built from gestural brushstrokes as the brand's central symbol, a hand-drawn palette and illustration system, and an identity that gives Spain Ceramics structure — and a language to keep growing.</p>
+          </div></div>
+        </div>
+        
+        <img src="assets/ceramics/03.jpg" alt="spain ceramics 3" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><div style="display:flex;align-items:stretch;gap:0">
+          <div style="flex:1 1 50%;min-width:0;height:auto"><video src="assets/ceramics/05.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display:block;width:100%;height:100%;object-fit:cover;margin:0"></video></div>
+          <div style="flex:1 1 50%;min-width:0"><img src="assets/ceramics/04.jpg" alt="spain ceramics 4" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;margin:0"></div>
+        </div>
+        <img src="assets/ceramics/06.jpg" alt="spain ceramics 6" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/ceramics/10b.jpg" alt="spain ceramics 10b" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <div style="position:relative;width:100%">
+          <video src="assets/ceramics/07-colores.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="display:block;width:100%;height:auto;margin:0"></video>
+          
+        </div>
+        <img src="assets/ceramics/09.jpg" alt="spain ceramics 9" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/ceramics/10.gif" alt="spain ceramics 10" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+        <div style="display:flex;align-items:stretch;gap:0">
+          <div style="flex:1 1 50%;min-width:0"><img src="assets/ceramics/11.jpg" alt="spain ceramics 11" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;margin:0"></div>
+          <div style="flex:1 1 50%;min-width:0"><img src="assets/ceramics/12.gif" alt="spain ceramics 12" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;margin:0"></div>
+        </div>
+        <img src="assets/ceramics/13.jpg" alt="spain ceramics 13" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/ceramics/14.jpg" alt="spain ceramics 14" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/ceramics/15.jpg" alt="spain ceramics 15" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/ceramics/16.jpg" alt="spain ceramics 16" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+        <img src="assets/ceramics/17.gif" alt="spain ceramics 17" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/ceramics/18.jpg" alt="spain ceramics 18" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        <img src="assets/ceramics/20.jpg" alt="spain ceramics 20" loading="lazy" style="display:block;width:100%;height:auto;margin:0"><img src="assets/ceramics/19.jpg" alt="spain ceramics 19" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+        
+      <svg width="100%" height="8" viewBox="0 0 1579 8" preserveAspectRatio="none" style="position: absolute; left: 0px; bottom: 0px; width: 100%; height: 8px; overflow: visible; fill: none; stroke: #8a8378; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round"></svg></div>
+    </section>
+
+    <a href="#villamaria" style="display:block;background:rgb(78,123,38);padding:clamp(56px,7vw,120px) clamp(20px,4.6vw,88px);color:rgb(255,252,248);transition:background .45s ease,color .45s ease" style-hover="background:rgb(152,188,53);color:rgb(45,74,20)">
+      <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(14px,1.2vw,18px);color:inherit;opacity:0.85">Next project</span>
+      <span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,48px);margin-top:clamp(10px,1vw,18px)">
+        <span style="font-family:Anton,sans-serif;font-size:clamp(38px,6vw,96px);line-height:1;color:inherit">Villa Maria</span>
+        <span style="font-family:Manrope,sans-serif;font-size:clamp(15px,1.4vw,22px);color:inherit;opacity:0.85">Brand Identity — Freelance Project →</span>
+      </span>
+    </a>
+
+    <section data-tone="light" style="background:rgb(255,251,246);padding:clamp(70px,8vw,130px) clamp(20px,4.6vw,88px) clamp(36px,3.4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
+        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
+          <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
+          <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
+        </div>
+      </div><div style="display:flex;align-items:flex-start;gap:clamp(24px,3.5vw,60px)">
+        <div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Explore</span>
+          <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
+          <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
+          <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
+        </div><img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        
+      </div>
+      
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
+      <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+    </div>
+  </section>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: DIAGNOMED -->
+  <sc-if value="{{ isDiagno }}" hint-placeholder-val="{{ false }}">
+  <div id="diagnomed">
+    <section data-tone="light" data-screen-label="Diagnomed" style="background:rgb(255,251,246);padding-top:clamp(78px,7vw,104px)">
+      <div style="display:flex;flex-direction:column;gap:0;font-size:0;line-height:0">
+      <img src="assets/diagno/01.jpg" alt="Diagnomed 1" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(30px,4vw,70px);align-items:flex-start;background:rgb(244,245,247);padding:clamp(40px,5vw,64px) clamp(24px,4.6vw,88px);line-height:normal">
+        <div style="display:flex;flex-direction:column;gap:clamp(20px,2.2vw,32px);flex:0 0 auto;padding-right:clamp(24px,3vw,44px);border-right:1px solid rgba(26,27,26,0.2)">
+          <div>
+            <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(26,27,26)">Client:</span>
+            <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26);margin-top:4px">Medical Center</span>
+            <span style="display:block;font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26)">Diagnomed</span>
+          </div>
+          <div style="max-width: 189px">
+            <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(26,27,26)">Role:</span>
+            <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26);margin-top:4px">Brand Identity · Art Direction · Media Management</span>
+          </div>
+          <div>
+            <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgb(26,27,26)">Year:</span>
+            <span style="display:block;font-family:Manrope,sans-serif;font-size:clamp(12px,1vw,14px);color:rgb(26,27,26);margin-top:4px">2023-Today</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:nowrap;gap:clamp(16px,2vw,28px);flex:1 1 380px;min-width:0">
+        <span style="font-family: Anton,sans-serif; font-size: clamp(36px,5vw,70px); color: rgb(0,128,110); flex: 0 0 auto; line-height: 1">[ 04 ]</span>
+        <div style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,18px);min-width:0">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,1.4vw,20px);color:rgb(26,27,26)">Overview and concept</span>
+          <p style="font-family: Manrope,sans-serif; font-size: clamp(16px,1.6vw,24px); line-height: 1.4; color: rgb(26,27,26); margin: 0; max-width: 900px">Diagnomed began as a medical center specialized in diagnostic imaging, with a clear projection toward new specialties. The challenge was to build an identity able to hold both stages of the brand, without limiting its future growth. The answer was Diagnomed: a fusion of "diagnóstico" and "médico" that works at every stage of the brand.</p>
+        </div></div>
+      </div>
+      <img src="assets/diagno/03.jpg" alt="Diagnomed 3" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/04.jpg" alt="Diagnomed 4" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/05.gif" alt="Diagnomed 5" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/06.jpg" alt="Diagnomed 6" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/07.jpg" alt="Diagnomed 7" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/08.jpg" alt="Diagnomed 8" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      
+      <img src="assets/diagno/10.jpg" alt="Diagnomed 10" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(20px,3vw,40px);background:rgb(9,44,74);padding:clamp(28px,3.4vw,50px) clamp(24px,4.6vw,88px);line-height:normal">
+        <p style="font-family: Manrope,sans-serif; font-size: clamp(15px,1.5vw,21px); line-height: 1.4; color: rgb(230,238,244); margin: 0; max-width: 900px; padding-left: clamp(16px,1.6vw,22px); border-left: 2px solid rgb(214,232,90)">As creative director, I designed and led Diagnomed's complete identity system, also taking on the role of brand communicator and content creator. Every visual decision responded to the need to hold present and future within a single system. The result is a flexible, coherent identity built to scale.</p>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1.1vw,16px);color:rgba(230,238,244,0.75);white-space:nowrap;flex:0 0 auto">Brand Identity</span>
+      </div><img src="assets/diagno/11.jpg" alt="Diagnomed 11" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/12.jpg" alt="Diagnomed 12" loading="lazy" style="display: block; width: 100%; height: auto; margin: 0; object-fit: cover; border-radius: 20px">
+      <img src="assets/diagno/13.gif" alt="Diagnomed 13" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/14.jpg" alt="Diagnomed 14" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/15.jpg" alt="Diagnomed 15" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/16.jpg" alt="Diagnomed 16" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      <img src="assets/diagno/17.jpg" alt="Diagnomed 17" loading="lazy" style="display:block;width:100%;height:auto;margin:0">
+      </div>
+    </section>
+
+    
+
+    <a href="#efete" style="display:block;background:rgb(1,47,82);padding:clamp(56px,7vw,120px) clamp(20px,4.6vw,88px);color:rgb(255,252,248);transition:background .45s ease,color .45s ease" style-hover="background:rgb(154,214,247);color:rgb(1,47,82)">
+      <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(14px,1.2vw,18px);color:inherit;opacity:0.85">Next project</span>
+      <span style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,48px);margin-top:clamp(10px,1vw,18px)">
+        <span style="display:flex;align-items:center;gap:clamp(16px,2vw,32px)">
+          
+          <span style="font-family: Anton,sans-serif; font-size: clamp(34px,6vw,60px); line-height: 1; color: inherit">efete consulting</span>
+        </span>
+        <span style="font-family:Manrope,sans-serif;font-size:clamp(15px,1.4vw,22px);color:inherit;opacity:0.85">Brand Identity — Freelance Project →</span>
+      </span>
+    </a><section data-tone="light" style="background:rgb(255,251,246);padding:clamp(70px,8vw,130px) clamp(20px,4.6vw,88px) clamp(36px,3.4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
+        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
+          <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
+          <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:clamp(24px,3.5vw,60px)">
+        <div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Explore</span>
+          <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
+          <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
+          <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
+        </div>
+        <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
+      <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+    </div>
+  </section>
+  </div>
+  </sc-if>
+
+  <!-- PAGE: LET'S TALK -->
+  <sc-if value="{{ isTalk }}" hint-placeholder-val="{{ false }}">
+  <div id="letstalk">
+  
+
+  <section data-tone="orange" data-screen-label="Let's talk" style="background: rgb(251,81,3); padding: clamp(110px,13vw,250px) clamp(20px,7vw,136px) clamp(90px,14vw,270px); position: relative">
+    
+    <div style="display: flex; flex-direction: column; gap: clamp(20px,2.4vw,36px); max-width: 792px">
+  <h2 style="margin: 0; font-family: Anton,sans-serif; font-weight: 400; font-size: clamp(34px,7.5vw,70px); line-height: 1.1; color: #FFFBF6; max-width: calc(min(1300px,100%) - clamp(90px,10vw,150px)); text-wrap: pretty">A creative athlete designing identities<br>with direction</h2><div style="display: flex; justify-content: space-between; gap: clamp(14px,2vw,32px); overflow: visible; max-width: 780px">
+      <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 400; font-size: clamp(14px,1.3vw,18px); color: #380008; display:inline-block; transition:color .3s ease,transform .3s ease" style-hover="color:rgb(255,251,246);transform:translateY(-2px)">Graphic Designer</span>
+      <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 400; font-size: clamp(14px,1.3vw,18px); color: #380008; display:inline-block; transition:color .3s ease,transform .3s ease" style-hover="color:rgb(255,251,246);transform:translateY(-2px)">Brand Designer</span>
+      <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 400; font-size: clamp(14px,1.3vw,18px); color: #380008; display:inline-block; transition:color .3s ease,transform .3s ease" style-hover="color:rgb(255,251,246);transform:translateY(-2px)">Teaching Assistant</span><span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 400; font-size: clamp(14px,1.3vw,18px); color: #380008; display:inline-block; transition:color .3s ease,transform .3s ease" style-hover="color:rgb(255,251,246);transform:translateY(-2px)">Creative Director</span>
+      
+    </div>
+    </div><img src="assets/letstalk/badge-rotate.png" alt="" style="position: absolute; top: clamp(110px,13vw,250px); width: clamp(64px,8vw,120px); height: auto; animation: badgeRotateSlow 30s linear infinite; right: clamp(20px,7vw,136px)"></section><section data-tone="light" style="background: rgb(255,251,246); padding: clamp(60px,6vw,90px) clamp(20px,4.6vw,88px) clamp(80px,9vw,150px); position: relative">
+    
+
+    <div style="display: flex; flex-wrap: wrap; gap: clamp(30px,4vw,64px); align-items: flex-start">
+      
+
+      <p style="margin: 0; font-family: Anton; font-weight: 400; font-size: clamp(22px,3.4vw,30px); line-height: 1.15; letter-spacing: 0.01em; color: #FB5103; flex: 0.9 1 180px; min-width: 0; max-width: 220px"><span style="font-family: &quot;Playfair Display&quot;, serif; font-style: italic; font-weight: 400; font-size: 22px; letter-spacing: 0px">It all starts<br>with training.<br></span><br>BRANDS THAT<br>LOVE A CHALLENGE.</p>
+
+      <div style="display: flex; flex-direction: column; gap: clamp(18px,2vw,28px); flex: 1.6 1 320px; min-width: 0">
+        
+        <p style="margin: 0; font-family: Manrope,sans-serif; line-height: 1.4; color: rgb(45,23,35); font-size: clamp(13px,1.1vw,14px); max-width: min(512px,100%)">I'm Eugenia Orlandi, I grew up on roller skates and sport shaped the way I create: discipline, dedication and focus became my way of working. Because designing, like training, means pushing every detail until you reach the goal.</p>
+        
+        <p style="margin: 0; font-family: Manrope,sans-serif; font-size: clamp(13px,1.1vw,14px); line-height: 1.4; color: rgb(45,23,35); max-width: min(508px,100%)">I combine athletic discipline with creativity to create distinctive brands with unique styles, striving for organized, strategic, yet sensitive processes.</p><p style="margin: 0; font-family: Manrope,sans-serif; font-size: clamp(13px,1.1vw,14px); line-height: 1.4; color: rgb(45,23,35); max-width: min(541px,100%); width: 470px; height: 51px">That's why I created<i><b> Colprin,</b></i> a space for those who dare to express themselves and trust design as a way to position themselves in the world and show their identity.</p>
+        
+      </div><div style="position:relative;width:100%;max-width:220px;flex:0.9 1 220px;min-width:0;margin-left:auto">
+        <div style="position: absolute; inset: 14px -14px -14px 14px; background: rgb(78,27,34); border-radius: 16px; transform: rotate(4deg); width: 205px; height: 199px; z-index: 0"></div>
+        
+      <img src="assets/letstalk/foto.png" alt="Eugenia Orlandi" style="position: relative; z-index: 1; width: 204px; aspect-ratio: 975/1024; object-fit: cover; border-radius: 16px; display: block; transform: rotate(-3deg); box-shadow: 0 18px 40px rgba(78,27,34,0.25); height: 211px; transition: transform .4s ease" style-hover="transform:rotate(0deg) scale(1.04)"></div>
+    </div><div style="box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: clamp(20px,3vw,40px); margin-top: clamp(40px,5vw,72px); padding: clamp(24px,3vw,40px) clamp(24px,5vw,80px); width: 100%; background-color: #1649D8; border-radius: 20px; position: relative; flex-wrap: wrap">
+      
+      <p style="margin: 0; font-family: 'Playfair Display',serif; font-style: italic; font-weight: 700; font-size: clamp(20px,2.4vw,32px); line-height: 1.2; color: rgb(255,251,246); text-align: left; position: relative; z-index: 1; max-width: 900px"><span style="color: rgb(255,251,246); font-family: Manrope, sans-serif; font-size: 22px; font-style: normal; font-weight: 400; text-align: start">When an idea steps onto the track, it means it's ready — and worth letting everyone see.<br></span>Care to explore my creative track?</p><div style="display:flex;flex-direction:column;gap:12px;flex:0 0 auto">
+        <a href="mailto:colprin.personalizados@gmail.com" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border:1px solid rgba(255,251,246,0.7);border-radius:60px;font-family:Manrope,sans-serif;font-weight:600;font-size:clamp(13px,1vw,15px);color:rgb(255,251,246);transition:background .3s ease,color .3s ease" style-hover="background:rgb(255,251,246);color:#1649D8">CONTACT ME</a>
+        <a href="https://drive.google.com/uc?export=download&amp;id=1GY4kA7ofXjL3eyao9hUeBlXR4rTziwhQ" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border:1px solid rgba(255,251,246,0.7);border-radius:60px;font-family:Manrope,sans-serif;font-weight:600;font-size:clamp(13px,1vw,15px);color:rgb(255,251,246);transition:background .3s ease,color .3s ease" style-hover="background:rgb(255,251,246);color:#1649D8">DOWNLOAD CV ↓</a>
+      </div>
+    </div>
+
+    
+    
+  </section>
+<section data-tone="light" style="background: rgb(255,251,246); padding: clamp(70px,8vw,130px) clamp(20px,4.6vw,88px) clamp(36px,3.4vw,56px); position: relative">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: clamp(30px,4vw,70px); position: relative">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
+        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
+          <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
+          <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:clamp(24px,3.5vw,60px)">
+        <div style="display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Explore</span>
+          <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
+          <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My playground</a>
+          <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
+        </div>
+        <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
+      <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+    </div>
+  </section>
+  </div>
+  </sc-if>
+
+
+  <sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:200;background:rgba(20,6,9,0.9);display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,64px);cursor:url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'&gt;&lt;rect x='2' y='2' width='12' height='12' rx='2' fill='%23F8CDE8'/&gt;&lt;/svg&gt;&quot;) 8 8, zoom-out">
+      {{ lightboxImg }}
+      <button onClick="{{ closeLightbox }}" aria-label="Cerrar" style="position:fixed;top:clamp(16px,2vw,32px);right:clamp(16px,2vw,32px);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,252,248,0.6);background:transparent;color:rgb(255,252,248);font-family:Manrope,sans-serif;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'&gt;&lt;rect x='2' y='2' width='12' height='12' rx='2' fill='%23F8CDE8'/&gt;&lt;/svg&gt;&quot;) 8 8, pointer;transition:background .3s ease,color .3s ease,transform .3s ease" style-hover="background:rgb(251,81,3);border-color:rgb(251,81,3);color:rgb(255,251,246);transform:rotate(90deg)">×</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;rgb(34,192,245)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;rgb(34,192,245)&quot;,&quot;rgb(251,81,3)&quot;,&quot;rgb(248,205,232)&quot;,&quot;rgb(245,223,173)&quot;],&quot;section&quot;:&quot;Style&quot;},&quot;tileHoverReveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;spinBadge&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+class Component extends DCLogic {
+  state = { tone: "dark", page: this.pageFromHash(), lightbox: null, ticket: false, ready: false, hoverTile: -1, swatchIdx: 0 };
+
+  heroRef = React.createRef();
+  trailFiles = ["assets/intro/circle1.png", "assets/intro/circle2.png", "assets/intro/circle3.png", "assets/intro/circle4.png", "assets/intro/circle5.png"];
+  trailIdx = 0;
+  lastPt = null;
+
+  spawnSticker(x, y) {
+    const host = this.heroRef.current;
+    if (!host) return;
+    const el = document.createElement("img");
+    el.src = this.trailFiles[this.trailIdx % this.trailFiles.length];
+    this.trailIdx++;
+    const rot = (Math.random() * 34 - 17).toFixed(1);
+    const mobile = window.innerWidth <= 640;
+    const size = mobile ? (34 + Math.random() * 22) : (64 + Math.random() * 44);
+    el.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;pointer-events:none;z-index:0;transform:translate(-50%,-50%) scale(0) rotate(${rot}deg);opacity:0;transition:transform .32s cubic-bezier(.34,1.56,.64,1),opacity .25s ease`;
+    host.appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(-50%,-50%) scale(1) rotate(${rot}deg)`;
+      el.style.opacity = "1";
+    });
+    setTimeout(() => {
+      el.style.transition = "transform .55s ease-out, opacity .55s ease-out";
+      el.style.transform = `translate(-50%,-50%) scale(0.35) rotate(${rot * 1.6}deg)`;
+      el.style.opacity = "0";
+    }, 240);
+    setTimeout(() => el.remove(), 820);
+  }
+
+  onHeroMove = (e) => {
+    const rect = this.heroRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    if (!this.lastPt) { this.lastPt = { x, y }; this.spawnSticker(x, y); return; }
+    const dist = Math.hypot(x - this.lastPt.x, y - this.lastPt.y);
+    if (dist >= 10) { this.lastPt = { x, y }; this.spawnSticker(x, y); }
+  };
+
+  onHeroTouchMove = (e) => {
+    const t = e.touches && e.touches[0];
+    if (!t) return;
+    const rect = this.heroRef.current.getBoundingClientRect();
+    const x = t.clientX - rect.left, y = t.clientY - rect.top;
+    if (!this.lastPt) { this.lastPt = { x, y }; this.spawnSticker(x, y); return; }
+    const dist = Math.hypot(x - this.lastPt.x, y - this.lastPt.y);
+    if (dist >= 10) { this.lastPt = { x, y }; this.spawnSticker(x, y); }
+  };
+
+  onHeroLeave = () => { this.lastPt = null; };
+
+  startIdleDrift() {
+    if (!window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
+    let t = 0;
+    this.idleInterval = setInterval(() => {
+      const host = this.heroRef.current;
+      if (!host || this.lastPt) return;
+      const rect = host.getBoundingClientRect();
+      const cx = rect.width / 2, cy = rect.height * 0.28;
+      const r = Math.min(rect.width, rect.height) * 0.32;
+      t += 0.62;
+      const x = cx + Math.cos(t) * r;
+      const y = cy + Math.sin(t * 1.3) * r * 0.6 + rect.height * 0.42;
+      this.spawnSticker(x, y);
+    }, 650);
+  }
+
+  swatchFiles = [
+    { src: "assets/ceramics/swatch1.png", alt: "Main color green" },
+    { src: "assets/ceramics/swatch2.png", alt: "Main color apple green" },
+    { src: "assets/ceramics/swatch3.png", alt: "Secondary color gama lilas" },
+    { src: "assets/ceramics/swatch4.png", alt: "Secondary color orange carrot" },
+  ];
+
+  posterFiles = [
+    "assets/afiche1.png", "assets/afiche2.png", "assets/afiche3.png",
+    "assets/afiche4.png", "assets/afiche5.png", "assets/afiche6.png",
+    "assets/afiche7.png", "assets/afiche8.jpg",
+  ];
+
+  autoScroll = true;
+
+  tileData() {
+    return [
+    { img: "assets/p4.jpg", href: "#ceramics", hover: "assets/drag1.jpg", cat: "Spain Ceramics" },
+    { img: "assets/p5.jpg", href: "#villamaria", hover: "assets/drag2.jpg", cat: "Villa Maria" },
+    { img: "assets/p2.jpg", href: "#ypf", hover: "assets/drag3.jpg", cat: "YPF" },
+    { img: "assets/p6.jpg", hover: "assets/drag4.jpg", cat: "Diagnomed", href: "#diagnomed" },
+    { img: "assets/p3.jpg", href: "#vrata", hover: "assets/drag5.jpg", cat: "Vrata Home" },
+    { img: "assets/p1.jpg", href: "#efete", hover: "assets/drag6.jpg", cat: "efete consulting" },
+    ];
+  }
+
+  autoScrollUnused = null;
+
+  // Continuous rightward drift; pauses while the cursor is on the strip.
+  tick = () => {
+    const el = this.strip.current;
+    if (el && this.autoScroll && !this.drag.active) {
+      const max = el.scrollWidth - el.clientWidth;
+      el.scrollLeft = max > 0 && el.scrollLeft >= max - 1 ? 0 : el.scrollLeft + 0.6;
+    }
+    this.raf = requestAnimationFrame(this.tick);
+  };
+
+  stripUp = () => {
+    const el = this.strip.current;
+    this.drag.active = false;
+    if (el) el.style.cursor = "grab";
+  };
+
+  strip = React.createRef();
+  drag = { active: false, x: 0, left: 0 };
+
+  pageFromHash() {
+    const h = (typeof location !== "undefined" ? location.hash : "").replace("#", "");
+    return ["myclue", "letstalk", "home", "diagnomed", "efete", "ceramics", "villamaria", "vrata", "ypf"].includes(h) ? h : "intro";
+  }
+
+  componentDidMount() {
+    this.startIdleDrift();
+    this.onHash = () => {
+      const page = this.pageFromHash();
+      if (page === this.state.page) return;
+      const tone = page === "letstalk" ? "orange" : "dark";
+      this.setState({ page, tone });
+      window.scrollTo({ top: 0, behavior: "auto" });
+    };
+    window.addEventListener("hashchange", this.onHash);
+    this.onKey = (e) => { if (e.key === "Escape") this.setState({ lightbox: null }); };
+    window.addEventListener("keydown", this.onKey);
+    this.raf = requestAnimationFrame(this.tick);
+    this.setState({ ready: true });
+    this.observeTones();
+    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+      this.ambientTimer = setInterval(() => {
+        const host = this.heroRef.current;
+        if (!host || this.state.page !== "intro") return;
+        const rect = host.getBoundingClientRect();
+        const t = Date.now() / 1000;
+        const x = rect.width * (0.5 + 0.32 * Math.sin(t * 0.6));
+        const y = rect.height * (0.5 + 0.22 * Math.cos(t * 0.4));
+        this.spawnSticker(x, y);
+      }, 1400);
+    }
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.page !== this.state.page) this.observeTones();
+  }
+
+  observeTones() {
+    if (this.io) this.io.disconnect();
+    // Nav colour follows the section currently under the header.
+    const tones = document.querySelectorAll("[data-tone]");
+    this.io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) this.setState({ tone: e.target.dataset.tone });
+        });
+      },
+      { rootMargin: "-40px 0px -92% 0px", threshold: 0 }
+    );
+    tones.forEach((el) => this.io.observe(el));
+  }
+
+  componentWillUnmount() {
+    if (this.idleInterval) clearInterval(this.idleInterval);
+    if (this.ambientTimer) clearInterval(this.ambientTimer);
+    if (this.io) this.io.disconnect();
+    window.removeEventListener("hashchange", this.onHash);
+    window.removeEventListener("keydown", this.onKey);
+    cancelAnimationFrame(this.raf);
+  }
+
+  renderVals() {
+    const swatches = this.swatchFiles.map((f, i) => ({
+      el: React.createElement("img", {
+        key: f.src, src: f.src, alt: f.alt,
+        style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transition: "opacity 0.7s ease", opacity: i === this.state.swatchIdx ? 1 : 0 },
+      }),
+    }));
+    const swatchNext = () => this.setState(s => ({ swatchIdx: (s.swatchIdx + 1) % this.swatchFiles.length }));
+    const swatchPrev = () => this.setState(s => ({ swatchIdx: (s.swatchIdx - 1 + this.swatchFiles.length) % this.swatchFiles.length }));
+    const tone = this.state.page === "letstalk" ? "orange"
+      : ["home", "diagnomed", "efete", "ceramics", "villamaria", "vrata", "ypf"].includes(this.state.page) ? "light"
+      : this.state.tone;
+    const navColor =
+      tone === "light" ? "rgb(17,17,17)"
+      : tone === "orange" ? "rgb(255,255,255)"
+      : "rgb(255,252,248)";
+
+    const spin = this.props.spinBadge ?? true;
+
+    const page = this.state.page;
+    const lb = this.state.lightbox;
+    const active = { background: "rgb(251,81,3)", color: "rgb(255,251,246)" };
+
+    return {
+      navColor,
+      swatches,
+      swatchNext,
+      swatchPrev,
+      isIntro: page === "intro",
+      isDiagno: page === "diagnomed",
+      isEfete: page === "efete",
+      isCeramics: page === "ceramics",
+      isVillaMaria: page === "villamaria",
+      isVrata: page === "vrata",
+      isYpf: page === "ypf",
+      isHome: page === "home",
+      showNav: page !== "intro",
+      goHome: () => { location.hash = "home"; },
+      onHeroMove: this.onHeroMove,
+      onHeroTouchMove: this.onHeroTouchMove,
+      onHeroLeave: this.onHeroLeave,
+      heroRef: this.heroRef,
+      isClue: page === "myclue",
+      isTalk: page === "letstalk",
+      clueBg: page === "myclue" ? active.background : "transparent",
+      clueFg: page === "myclue" ? active.color : navColor,
+      talkBg: page === "letstalk" ? "rgb(255,251,246)" : "transparent",
+      talkFg: page === "letstalk" ? "rgb(251,81,3)" : navColor,
+      accent: this.props.accent ?? "rgb(34,192,245)",
+      hoverReveal: this.props.tileHoverReveal ?? true,
+      posters: this.posterFiles.concat(this.posterFiles).map((src) => ({
+        src,
+        el: React.createElement("img", {
+          src,
+          alt: "Afiche",
+          draggable: false,
+          onClick: () => this.setState({ lightbox: src }),
+          style: {
+            height: "clamp(300px,44vw,719px)", width: "auto", flex: "none",
+            display: "block", objectFit: "contain", cursor: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><path d='M15 5 L25 23 Q26 25 24 25 L6 25 Q4 25 5 23 Z' fill='%231649D8' stroke='%231649D8' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/></svg>\") 15 15, pointer",
+          },
+        }),
+      })),
+      ready: this.state.ready,
+      lightbox: lb,
+      // built here so no <img> is ever mounted with an unresolved src
+      lightboxImg: lb
+        ? React.createElement("img", {
+            src: lb,
+            alt: "Afiche completo",
+            onClick: (e) => e.stopPropagation(),
+            style: {
+              maxWidth: "100%", maxHeight: "100%", width: "auto", height: "auto",
+              objectFit: "contain", display: "block", cursor: "default",
+              boxShadow: "0 30px 90px rgba(0,0,0,0.45)",
+            },
+          })
+        : null,
+      closeLightbox: () => this.setState({ lightbox: null }),
+      stop: (e) => e.stopPropagation(),
+      ticketOn: () => this.setState({ ticket: true }),
+      ticketOff: () => this.setState({ ticket: false }),
+      fondoOpacity: this.state.ticket ? 0.42 : 0.12,
+      fondoScale: this.state.ticket ? "scale(1.06)" : "scale(1)",
+      ticketAnim: this.state.ticket ? "ticketRun 1.8s cubic-bezier(.45,.05,.55,.95) infinite" : "none",
+      stripEnter: () => { this.autoScroll = false; },
+      stripLeave: () => { this.autoScroll = true; this.stripUp(); },
+      // hover image per tile, per the mapping: 1→6, 2→3, 3→5, 4→1, 5→2, 6→4
+      projects: this.tileData().map((p, i) => ({
+        href: p.href,
+        enter: () => this.setState({ hoverTile: i }),
+        leave: () => this.setState({ hoverTile: -1 }),
+        imgEl: React.createElement("img", {
+          src: p.img, alt: p.cat,
+          style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" },
+        }),
+        hoverEl: React.createElement("img", {
+          src: p.hover, alt: p.cat,
+          style: {
+            position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block",
+            opacity: this.state.hoverTile === i ? 1 : 0,
+            transform: this.state.hoverTile === i ? "scale(1)" : "scale(1.02)",
+            transition: "opacity .5s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)",
+          },
+        }),
+      })),
+      stripRef: this.strip,
+      stripDown: (e) => {
+        const el = this.strip.current;
+        if (!el) return;
+        this.drag = { active: true, x: e.clientX, left: el.scrollLeft };
+        el.style.cursor = "grabbing";
+      },
+      stripMove: (e) => {
+        const el = this.strip.current;
+        if (!el || !this.drag.active) return;
+        el.scrollLeft = this.drag.left - (e.clientX - this.drag.x) * 1.15;
+      },
+      stripUp: () => {
+        const el = this.strip.current;
+        this.drag.active = false;
+        if (el) el.style.cursor = "grab";
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
