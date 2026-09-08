@@ -21,6 +21,7 @@
   @keyframes ticketRun { 0% { transform: translateX(0) rotate(-6.9deg); } 25% { transform: translateX(-26%) rotate(4deg) scale(1.04); } 50% { transform: translateX(-52%) rotate(-9deg) scale(1.02); } 75% { transform: translateX(-26%) rotate(6deg) scale(1.05); } 100% { transform: translateX(0) rotate(-6.9deg); } }
   @keyframes cue { 0%,100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(9px); opacity: 1; } }
   @keyframes logoDrift { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes badgeBounce { 0% { transform: translateY(0) scale(1,1); } 12% { transform: translateY(0) scale(1.12,0.86); } 32% { transform: translateY(-26%) scale(0.93,1.09); } 50% { transform: translateY(-32%) scale(1,1); } 70% { transform: translateY(-14%) scale(0.97,1.04); } 86% { transform: translateY(0) scale(1.08,0.9); } 100% { transform: translateY(0) scale(1,1); } }
   .strip::-webkit-scrollbar { display: none; }
   .select-orange::selection { color: rgb(251,81,3); background: rgba(251,81,3,0.18); }
   @keyframes wheelSpin { to { transform: rotate(-360deg); } }
@@ -45,8 +46,8 @@
 
   <!-- PAGE: INTRO -->
   <sc-if value="{{ isIntro }}" hint-placeholder-val="{{ true }}">
-  <div id="intro" onClick="{{ goHome }}" style="cursor:url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'&gt;&lt;rect x='2' y='2' width='12' height='12' rx='2' fill='%23F8CDE8'/&gt;&lt;/svg&gt;&quot;) 8 8, pointer">
-  <section data-tone="dark" data-screen-label="Inicio" onMouseMove="{{ onHeroMove }}" onMouseLeave="{{ onHeroLeave }}" onTouchMove="{{ onHeroTouchMove }}" ref="{{ heroRef }}" style="position:relative;min-height:100svh;overflow:hidden;background:#4E1B22;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,4vw,64px);box-sizing:border-box">
+  <div id="intro" onClick="{{ goHome }}" onWheel="{{ onHeroWheel }}" style="position:relative;height:100svh;overflow:hidden;background:rgb(255,251,246);cursor:url(&quot;data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'&gt;&lt;rect x='2' y='2' width='12' height='12' rx='2' fill='%23F8CDE8'/&gt;&lt;/svg&gt;&quot;) 8 8, pointer">
+  <section data-tone="dark" data-screen-label="Inicio" onMouseMove="{{ onHeroMove }}" onMouseLeave="{{ onHeroLeave }}" onTouchStart="{{ onHeroDragStart }}" onTouchMove="{{ onHeroTouchMove }}" onTouchEnd="{{ onHeroDragEnd }}" ref="{{ heroRef }}" style="position:absolute;inset:0;overflow:hidden;background:#4E1B22;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(20px,4vw,64px);box-sizing:border-box;will-change:transform;touch-action:none">
     <span style="font-family: Manrope,sans-serif; font-weight: 300; font-size: clamp(26px,7.5vw,54px); line-height: 1.2; color: rgb(245,223,173); text-align: center; position: relative; z-index: 1; white-space: pre-line; display: inline-block; animation: textGrainMotion 7s ease-in-out infinite">Welcome to<br>my <strong style="font-weight: 700">creative space</strong></span>
   </section>
   </div>
@@ -66,7 +67,7 @@
       <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; color: rgb(45,23,35); display:inline-block; transition:transform .3s ease" style-hover="transform:translateY(-2px)">My projects</span>
       <div style="display:flex;gap:clamp(18px,5.5vw,96px)">
         <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 400; font-size: 12px; color: rgb(45,23,35); display:inline-block; transition:transform .3s ease" style-hover="transform:translateY(-2px)">Graphic Designer</span>
-        <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 400; font-size: 12px; color: rgb(45,23,35); display:inline-block; transition:transform .3s ease" style-hover="transform:translateY(-2px)">Creative Diretor</span>
+        <span style="font-family: 'Playfair Display',serif; font-style: italic; font-weight: 400; font-size: 12px; color: rgb(45,23,35); display:inline-block; transition:transform .3s ease" style-hover="transform:translateY(-2px)">Brand Designer</span>
       </div>
     </div>
 
@@ -101,7 +102,7 @@
     <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
-        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <a href="mailto:orlandieuge@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">orlandieuge@gmail.com</a>
         <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
           <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
           <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
@@ -112,14 +113,14 @@
           <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
           <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My playground</a>
           <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
-        </div><img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        </div><img src="assets/footer-badge.png" alt="Colprin" style="width:clamp(55px,6vw,83px);height:auto;display:block;transform-origin:50% 100%;animation:badgeBounce 2.2s cubic-bezier(.34,1.4,.64,1) infinite">
         
       </div>
       
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
       <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
-      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#home" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">IG @eugeeorlandi</span><a href="#home" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
     </div>
   </section>
 
@@ -152,9 +153,9 @@
       
     </div><div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: clamp(32px,4vw,72px); margin-top: clamp(90px,10vw,150px); align-items: start">
       <div style="max-width: 330px">
-        <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(24px,2.4vw,35px);line-height:1;color:rgb(255,252,248)">Colprin</span>
+        
         <p style="margin: clamp(10px,1vw,16px) 0 0; font-family: Manrope,sans-serif; font-size: clamp(14px,1.1vw,15px); line-height: 1.35; color: rgb(255,252,248); max-width: min(450px,100%); text-transform: none; overflow: visible">A creative space, where ideas are tested, techniques are developed, and every project becomes an opportunity to improve.<br>Giving them the clarity and confidence to<br>express themselves at their best.</p>
-        <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="display:inline-block;margin-top:clamp(18px,2vw,30px);font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,1.3vw,20px);color:rgb(255,252,248)">IG @colprin.dg</a>
+        
       </div><p style="grid-column: span 2; margin: 0; font-family: Manrope,sans-serif; font-size: clamp(20px,3.4vw,30px); line-height: 1.2; color: rgb(255,252,248); text-wrap: pretty; text-align: left; max-width: min(550px,100%)">Posters, postcards, and illustrations are part of my creative practice, my way of training my eye, exploring new ideas, and continuously refining my craft.</p>
       
     </div><div class="strip" style="display:flex;gap:clamp(14px,1.6vw,28px);margin-top:clamp(50px,6vw,96px);overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;padding-bottom:4px" ref="{{ stripRef }}" onMouseDown="{{ stripDown }}" onMouseMove="{{ stripMove }}" onMouseUp="{{ stripUp }}" onMouseLeave="{{ stripLeave }}" onMouseEnter="{{ stripEnter }}">
@@ -167,7 +168,7 @@
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: clamp(36px,5vw,90px); margin-top: clamp(60px,7vw,120px); align-items: start">
       
-      <p style="margin: 0; font-family: Manrope,sans-serif; font-size: clamp(17px,2vw,23px); line-height: 1.2; color: #FEDFFCEB; max-width: 400px">Colprin was founded in 2017 as my stationery and gift business.<br><br>Two gestures that remain at the core of what I do: giving color to ideas and printing them into a shape that lasts.</p><p style="margin: 0; font-family: Manrope,sans-serif; font-size: 36px; line-height: 1.3; color: #FEDFFCEB; max-width: 280px"><strong>COL</strong>, from <em>color<br></em><strong>PRIN</strong>, from <em>print</em>.</p><div style="display:flex;flex-direction:column">
+      <p style="margin: 0; font-family: Manrope,sans-serif; font-size: clamp(17px,2vw,23px); line-height: 1.2; color: #FEDFFCEB; max-width: 400px"><span style="font-size: 22.02px;">What began as a stationery and design venture in 2018 has now become my creative space as a graphic designer and creative director.</span></p><div style="display:flex;flex-direction:column">
         <span style="font-family: 'Playfair Display',serif; font-style: italic; font-size: clamp(18px,1.8vw,25px); color: rgb(255,252,248); padding: clamp(10px,1vw,16px) 0; border-bottom: 1px solid rgba(255,255,255,0.55); transition: transform .35s ease,color .35s ease; line-height: 1" style-hover="transform:translateX(10px);color:rgb(248,205,232)">Visual Identity / Re-Branding</span>
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,1.8vw,25px);color:rgb(255,252,248);padding:clamp(10px,1vw,16px) 0;border-bottom:1px solid rgba(255,255,255,0.55);transition:transform .35s ease,color .35s ease" style-hover="transform:translateX(10px);color:rgb(248,205,232)">Packaging Design</span>
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,1.8vw,25px);color:rgb(255,252,248);padding:clamp(10px,1vw,16px) 0;border-bottom:1px solid rgba(255,255,255,0.55);transition:transform .35s ease,color .35s ease" style-hover="transform:translateX(10px);color:rgb(248,205,232)">Editorial Design</span>
@@ -185,7 +186,7 @@
     <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
-        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <a href="mailto:orlandieuge@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">orlandieuge@gmail.com</a>
         <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
           <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
           <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
@@ -198,12 +199,12 @@
           <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My playground</a>
           <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
         </div>
-        <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        <img src="assets/footer-badge.png" alt="Colprin" style="width:clamp(55px,6vw,83px);height:auto;display:block;transform-origin:50% 100%;animation:badgeBounce 2.2s cubic-bezier(.34,1.4,.64,1) infinite">
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
       <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
-      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">IG @eugeeorlandi</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
     </div>
   </section>
 
@@ -271,7 +272,7 @@
     <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
-        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <a href="mailto:orlandieuge@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">orlandieuge@gmail.com</a>
         <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
           <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
           <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
@@ -284,12 +285,12 @@
           <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
           <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
         </div>
-        <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        <img src="assets/footer-badge.png" alt="Colprin" style="width:clamp(55px,6vw,83px);height:auto;display:block;transform-origin:50% 100%;animation:badgeBounce 2.2s cubic-bezier(.34,1.4,.64,1) infinite">
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
       <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
-      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">IG @eugeeorlandi</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
     </div>
   </section>
   </div>
@@ -357,7 +358,7 @@
       <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
         <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
           <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
-          <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+          <a href="mailto:orlandieuge@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">orlandieuge@gmail.com</a>
           <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
             <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
             <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
@@ -370,12 +371,12 @@
             <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
             <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
           </div>
-          <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+          <img src="assets/footer-badge.png" alt="Colprin" style="width:clamp(55px,6vw,83px);height:auto;display:block;transform-origin:50% 100%;animation:badgeBounce 2.2s cubic-bezier(.34,1.4,.64,1) infinite">
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
         <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
-        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">IG @eugeeorlandi</span>
         <a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
       </div>
     </section>
@@ -439,7 +440,7 @@
       <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
         <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
           <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
-          <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+          <a href="mailto:orlandieuge@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">orlandieuge@gmail.com</a>
           <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
             <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
             <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
@@ -452,12 +453,12 @@
             <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
             <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
           </div>
-          <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+          <img src="assets/footer-badge.png" alt="Colprin" style="width:clamp(55px,6vw,83px);height:auto;display:block;transform-origin:50% 100%;animation:badgeBounce 2.2s cubic-bezier(.34,1.4,.64,1) infinite">
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
         <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
-        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">IG @eugeeorlandi</span>
         <a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
       </div>
     </section>
@@ -529,7 +530,7 @@
       <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
         <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
           <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
-          <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+          <a href="mailto:orlandieuge@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">orlandieuge@gmail.com</a>
           <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
             <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
             <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
@@ -542,12 +543,12 @@
             <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
             <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
           </div>
-          <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+          <img src="assets/footer-badge.png" alt="Colprin" style="width:clamp(55px,6vw,83px);height:auto;display:block;transform-origin:50% 100%;animation:badgeBounce 2.2s cubic-bezier(.34,1.4,.64,1) infinite">
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
         <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
-        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">IG @eugeeorlandi</span>
         <a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
       </div>
     </section>
@@ -623,7 +624,7 @@
     <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
-        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <a href="mailto:orlandieuge@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">orlandieuge@gmail.com</a>
         <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
           <a href="https://www.instagram.com/colprin.dg/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
           <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
@@ -634,14 +635,14 @@
           <a href="#home" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Projects</a>
           <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
           <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
-        </div><img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        </div><img src="assets/footer-badge.png" alt="Colprin" style="width:clamp(55px,6vw,83px);height:auto;display:block;transform-origin:50% 100%;animation:badgeBounce 2.2s cubic-bezier(.34,1.4,.64,1) infinite">
         
       </div>
       
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
       <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
-      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">IG @eugeeorlandi</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
     </div>
   </section>
   </div>
@@ -712,7 +713,7 @@
     <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:clamp(30px,4vw,70px)">
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
-        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <a href="mailto:orlandieuge@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">orlandieuge@gmail.com</a>
         <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
           <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
           <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
@@ -725,12 +726,12 @@
           <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My clue</a>
           <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
         </div>
-        <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        <img src="assets/footer-badge.png" alt="Colprin" style="width:clamp(55px,6vw,83px);height:auto;display:block;transform-origin:50% 100%;animation:badgeBounce 2.2s cubic-bezier(.34,1.4,.64,1) infinite">
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
       <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
-      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">IG @eugeeorlandi</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
     </div>
   </section>
   </div>
@@ -762,7 +763,7 @@
         
         <p style="margin: 0; font-family: Manrope,sans-serif; line-height: 1.4; color: rgb(45,23,35); font-size: clamp(13px,1.1vw,14px); max-width: min(512px,100%)">I'm Eugenia Orlandi, I grew up on roller skates and sport shaped the way I create: discipline, dedication and focus became my way of working. Because designing, like training, means pushing every detail until you reach the goal.</p>
         
-        <p style="margin: 0; font-family: Manrope,sans-serif; font-size: clamp(13px,1.1vw,14px); line-height: 1.4; color: rgb(45,23,35); max-width: min(508px,100%)">I combine athletic discipline with creativity to create distinctive brands with unique styles, striving for organized, strategic, yet sensitive processes.</p><p style="margin: 0; font-family: Manrope,sans-serif; font-size: clamp(13px,1.1vw,14px); line-height: 1.4; color: rgb(45,23,35); max-width: min(541px,100%); width: 470px; height: 51px">That's why I created<i><b> Colprin,</b></i> a space for those who dare to express themselves and trust design as a way to position themselves in the world and show their identity.</p>
+        <p style="margin: 0; font-family: Manrope,sans-serif; font-size: clamp(13px,1.1vw,14px); line-height: 1.4; color: rgb(45,23,35); max-width: min(508px,100%)">I combine athletic discipline with creativity to create distinctive brands with unique styles, striving for organized, strategic, yet sensitive processes.</p><p style="margin: 0; font-family: Manrope,sans-serif; font-size: clamp(13px,1.1vw,14px); line-height: 1.4; color: rgb(45,23,35); max-width: min(541px,100%); width: 470px; height: 51px">That's why I created this space for those who dare to express themselves and trust in design as a way to find their place in the world and showcase their identity.</p>
         
       </div><div style="position:relative;width:100%;max-width:220px;flex:0.9 1 220px;min-width:0;margin-left:auto">
         <div style="position: absolute; inset: 14px -14px -14px 14px; background: rgb(78,27,34); border-radius: 16px; transform: rotate(4deg); width: 205px; height: 199px; z-index: 0"></div>
@@ -771,7 +772,7 @@
     </div><div style="box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: clamp(20px,3vw,40px); margin-top: clamp(40px,5vw,72px); padding: clamp(24px,3vw,40px) clamp(24px,5vw,80px); width: 100%; background-color: #1649D8; border-radius: 20px; position: relative; flex-wrap: wrap">
       
       <p style="margin: 0; font-family: 'Playfair Display',serif; font-style: italic; font-weight: 700; font-size: clamp(20px,2.4vw,32px); line-height: 1.2; color: rgb(255,251,246); text-align: left; position: relative; z-index: 1; max-width: 900px"><span style="color: rgb(255,251,246); font-family: Manrope, sans-serif; font-size: 22px; font-style: normal; font-weight: 400; text-align: start">When an idea steps onto the track, it means it's ready — and worth letting everyone see.<br></span>Care to explore my creative track?</p><div style="display:flex;flex-direction:column;gap:12px;flex:0 0 auto">
-        <a href="mailto:colprin.personalizados@gmail.com" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border:1px solid rgba(255,251,246,0.7);border-radius:60px;font-family:Manrope,sans-serif;font-weight:600;font-size:clamp(13px,1vw,15px);color:rgb(255,251,246);transition:background .3s ease,color .3s ease" style-hover="background:rgb(255,251,246);color:#1649D8">CONTACT ME</a>
+        <a href="mailto:orlandieuge@gmail.com" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border:1px solid rgba(255,251,246,0.7);border-radius:60px;font-family:Manrope,sans-serif;font-weight:600;font-size:clamp(13px,1vw,15px);color:rgb(255,251,246);transition:background .3s ease,color .3s ease" style-hover="background:rgb(255,251,246);color:#1649D8">CONTACT ME</a>
       </div>
     </div>
 
@@ -784,7 +785,7 @@
           <span style="flex: 1 1 220px; font-family: Manrope,sans-serif; font-size: clamp(12px,3vw,14px); color: rgb(78,27,34)">Graphic Designer</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:clamp(6px,1.5vw,24px);align-items:baseline;padding:clamp(14px,1.8vw,22px) 0;border-bottom:1px solid rgba(78,27,34,0.2)">
-          <span style="flex: 1 1 200px; font-family: Manrope,sans-serif; font-weight: 700; font-size: clamp(14px,3.4vw,16px); color: rgb(78,27,34)">Colprin Design</span>
+          <span style="flex: 1 1 200px; font-family: Manrope,sans-serif; font-weight: 700; font-size: clamp(14px,3.4vw,16px); color: rgb(78,27,34)">Freelance Designer's Studio</span>
           <span style="flex: 1 1 160px; font-family: Manrope,sans-serif; font-size: clamp(12px,3vw,14px); color: rgb(78,27,34)">2018 — Today</span>
           <span style="flex: 1 1 220px; font-family: Manrope,sans-serif; font-size: clamp(12px,3vw,14px); color: rgb(78,27,34)">Freelance Designer &amp; Art Director</span>
         </div>
@@ -820,7 +821,7 @@
     <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: clamp(30px,4vw,70px); position: relative">
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,0.9vw,14px)">
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(15px,1.55vw,21px);color:rgb(251,81,3)">Contact</span>
-        <a href="mailto:colprin.personalizados@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">colprin.personalizados@gmail.com</a>
+        <a href="mailto:orlandieuge@gmail.com" style="font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.3vw,50px);line-height:1;color:rgb(251,81,3);word-break:break-word;transition:opacity .3s ease" style-hover="opacity:0.6">orlandieuge@gmail.com</a>
         <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3.2vw,46px);margin-top:clamp(4px,0.5vw,8px)">
           <a href="https://instagram.com/colprin.dg" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Instagram // @colprin.dg</a>
           <a href="https://www.linkedin.com/in/eugenia-orlandi-7a4525210/" target="_blank" rel="noreferrer" style="font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(14px,1.5vw,20px);line-height:1.3;color:rgb(251,81,3);transition:opacity .3s ease" style-hover="opacity:0.6">Linkedin // Eugenia Orlandi</a>
@@ -833,12 +834,12 @@
           <a href="#myclue" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">My playground</a>
           <a href="#letstalk" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(13px,1.35vw,18px);line-height:1.3;color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateX(6px)">Let's talk</a>
         </div>
-        <img src="uploads/Asset 3.png" alt="Colprin" style="width:clamp(78px,8.5vw,118px);height:auto;display:block;animation:logoDrift 3.6s ease-in-out infinite">
+        <img src="assets/footer-badge.png" alt="Colprin" style="width:clamp(55px,6vw,83px);height:auto;display:block;transform-origin:50% 100%;animation:badgeBounce 2.2s cubic-bezier(.34,1.4,.64,1) infinite">
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(40px,4.5vw,80px);padding-top:clamp(14px,1.2vw,20px);border-top:1px solid rgb(251,81,3)">
       <span style="font-family:Manrope,sans-serif;font-size:clamp(13px,1vw,15px);color:rgb(251,81,3)">Graphic Designer I Eugenia Magalí Orlandi</span>
-      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">colprin.dg</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
+      <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3)">IG @eugeeorlandi</span><a href="#intro" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,1vw,16px);color:rgb(251,81,3);transition:transform .3s ease" style-hover="transform:translateY(-3px)">Volver al inicio</a>
     </div>
   </section>
   </div>
@@ -898,12 +899,65 @@ class Component extends DCLogic {
     if (!t) return;
     const rect = this.heroRef.current.getBoundingClientRect();
     const x = t.clientX - rect.left, y = t.clientY - rect.top;
-    if (!this.lastPt) { this.lastPt = { x, y }; this.spawnSticker(x, y); return; }
-    const dist = Math.hypot(x - this.lastPt.x, y - this.lastPt.y);
-    if (dist >= 10) { this.lastPt = { x, y }; this.spawnSticker(x, y); }
+    if (this.lastPt) {
+      const dist = Math.hypot(x - this.lastPt.x, y - this.lastPt.y);
+      if (dist >= 10) { this.lastPt = { x, y }; this.spawnSticker(x, y); }
+    } else { this.lastPt = { x, y }; this.spawnSticker(x, y); }
+    this.onHeroDragMove(e);
   };
 
   goHome = () => { location.hash = "home"; };
+
+  revealProgress = 0;
+
+  applyReveal = (p) => {
+    this.revealProgress = Math.max(0, Math.min(1, p));
+    const host = this.heroRef.current;
+    if (!host) return;
+    host.style.transition = "none";
+    host.style.transform = `translateY(${-this.revealProgress * 100}%)`;
+    if (this.revealProgress >= 0.85 && !this.revealing) {
+      this.revealing = true;
+      host.style.transition = "transform .45s cubic-bezier(.4,0,.2,1)";
+      host.style.transform = "translateY(-100%)";
+      setTimeout(this.goHome, 420);
+    }
+  };
+
+  settleReveal = () => {
+    if (this.revealing) return;
+    const host = this.heroRef.current;
+    if (!host) return;
+    host.style.transition = "transform .5s cubic-bezier(.4,0,.2,1)";
+    host.style.transform = "translateY(0)";
+    this.revealProgress = 0;
+  };
+
+  onHeroWheel = (e) => {
+    if (this.revealing) return;
+    e.preventDefault();
+    const h = this.heroRef.current ? this.heroRef.current.offsetHeight : 800;
+    this.applyReveal(this.revealProgress + e.deltaY / h);
+    clearTimeout(this.settleTimer);
+    if (this.revealProgress > 0) this.settleTimer = setTimeout(this.settleReveal, 420);
+  };
+
+  onHeroDragStart = (e) => {
+    const t = e.touches && e.touches[0];
+    if (t) this.dragY = t.clientY;
+  };
+
+  onHeroDragMove = (e) => {
+    const t = e.touches && e.touches[0];
+    if (!t || this.revealing) return;
+    if (this.dragY == null) { this.dragY = t.clientY; return; }
+    if (e.cancelable) e.preventDefault();
+    const h = this.heroRef.current ? this.heroRef.current.offsetHeight : 800;
+    this.applyReveal(this.revealProgress + (this.dragY - t.clientY) / h);
+    this.dragY = t.clientY;
+  };
+
+  onHeroDragEnd = () => { this.dragY = null; this.settleReveal(); };
 
   onHeroLeave = () => { this.lastPt = null; };
 
@@ -1070,6 +1124,9 @@ class Component extends DCLogic {
       showNav: page !== "intro",
       goHome: this.goHome,
       onHeroMove: this.onHeroMove,
+      onHeroWheel: this.onHeroWheel,
+      onHeroDragStart: this.onHeroDragStart,
+      onHeroDragEnd: this.onHeroDragEnd,
       onHeroTouchMove: this.onHeroTouchMove,
       onHeroLeave: this.onHeroLeave,
       heroRef: this.heroRef,
